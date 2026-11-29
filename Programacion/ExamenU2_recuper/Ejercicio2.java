@@ -28,7 +28,7 @@ public class Ejercicio2 {
 
         while(num_usu!=-1 || win_pc!=3 ){//bucle con las condiciones para terminar la partida
             
-            System.out.println("El numero de la pc es"+numAleatorioPC);
+            System.out.println("El numero de la pc es: "+numAleatorioPC);
             System.out.println("El numero de a encontrar era: "+numAleatorio);
 
             if(num_usu==numAleatorio){
@@ -46,8 +46,8 @@ public class Ejercicio2 {
 
             if(hayVictoria==false){//nadia ha ganado
                 cercaUsu=numAleatorio-num_usu;
-                cercaPC=numAleatorioPC-numAleatorioPC;
-                if((Math.abs(cercaPC))>(Math.abs(cercaUsu))){
+                cercaPC=numAleatorio-numAleatorioPC;
+                if((Math.abs(cercaPC))<(Math.abs(cercaUsu))){
                     System.out.println("El numero de la PC esta mas cerca por " +cercaPC);
                 }else{
                     System.out.println("El numero del usu esta mas cerca por " +cercaUsu);

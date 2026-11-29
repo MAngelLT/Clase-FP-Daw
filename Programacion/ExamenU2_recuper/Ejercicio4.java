@@ -9,7 +9,7 @@ public class Ejercicio4 {
     }
 
     public static  void imprimeTablero(boolean valor){
-        if (valor=true){
+        if (valor==true){
             System.out.println("Cuatro en raya");
             System.out.println("  X");
             System.out.println("  O X");
