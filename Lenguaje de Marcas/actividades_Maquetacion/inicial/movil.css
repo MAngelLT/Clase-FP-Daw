@@ -1,0 +1,19 @@
+
+aside{
+    display: none;
+}
+
+header{
+    height: 20vh;
+}
+nav{
+    height: 10vh;
+}
+section{
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+footer{
+    height: 10%vh}

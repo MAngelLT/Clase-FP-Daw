@@ -1,0 +1,39 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding : 0px;
+   
+}
+body {
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 3.5vw;
+}
+
+header {
+    background-color: blue;
+    border: solid 0.1vw black;
+}
+
+nav {
+    background-color: orange;
+    border: solid 0.1vw black;
+
+}
+
+section {
+    background-color: green;
+    border: solid 0.1vw black;
+
+}
+
+aside {
+    background-color: pink;
+    border: solid 0.1vw black;
+}
+
+footer {
+    background-color: purple;
+    border: solid 0.1vw black;
+}
+

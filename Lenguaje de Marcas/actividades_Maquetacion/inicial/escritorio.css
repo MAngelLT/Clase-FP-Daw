@@ -1,0 +1,37 @@
+
+
+
+
+header, nav, footer, .aside2, section, .aside1{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header{
+    height: 20vh;
+}
+nav,footer{
+    height: 10vh;
+    
+}
+
+
+
+#centro2{
+    height: 60vh;
+    display: flex;
+
+}
+
+section{
+    width: 58vw;
+    margin: 0 1vw;
+}
+.aside2{
+    width: 20vw;
+}
+.aside1{
+    width: 20vw;
+}
