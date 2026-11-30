@@ -63,6 +63,8 @@ public class multiplicacion_matrices{
                     System.out.print(")");
                 }
                 System.out.println();
+
+                //se puede sumar en el indice 
             }
 
 

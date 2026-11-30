@@ -31,6 +31,7 @@ public class Actividad1 {
     public static int buscaEnVectorWhile(int[]num,int numero){
         int encontrado=-1;
         boolean salida=false;
+
         int i=0;
 
 
@@ -40,8 +41,16 @@ public class Actividad1 {
                 salida=true;
             }
             i++;
-        }        
-    }}
+        }     
+        for( i=0;i<num.length && !salida;i++){
+            if(num[i]==numero){ 
+                encontrado=i;
+                salida=true;
+            }  
+        } 
+
+        return encontrado;
+    }
 
 
 

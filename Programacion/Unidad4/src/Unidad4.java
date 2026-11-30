@@ -80,6 +80,13 @@ public class Unidad4 {
         
 
     }
+
+    public static void mediaVector(double[] notas){
+        double max,min;
+        for(i=0;i<notas.length;i++){
+            
+        }
+    }
     
     
 }

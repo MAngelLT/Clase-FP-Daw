@@ -1,10 +1,11 @@
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
 
 public class ejemploBinario {
 
-    public static void main(String[] args) {
-        throws FileNotFoundException, IOException{
+    public static void main(String[] args) throws FileNotFoundException, IOException{
         
         FileInputStream in = new FileInputStream("./FicheroEjemplo.txt");
         FileOutputStream out = new FileOutputStream("./salida.txt");
@@ -22,7 +23,6 @@ public class ejemploBinario {
 
 
 
-        }
-    
     }
+    
 }
