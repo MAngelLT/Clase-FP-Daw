@@ -36,7 +36,9 @@ public class Actividad4 {
             if(leer_usu==1){ // ingresa las notas 
                 System.out.print("Ingresa las notas y sales con -1 : ");
                 
+                
                 while (leer_usu!=-1){
+                    System.out.print("Ingresa una nota: ");
                     double nota_usu=leer.nextInt();leer.nextLine(); //lector de notas
                     
                     if (nota_usu>10||nota_usu<-1){
@@ -44,10 +46,11 @@ public class Actividad4 {
                         System.out.println("El número ingresado no es válido");
                         
                     }else{
-                        //notas que van desde el 0-10
+                        //notas que van desde el -1 - 10
 
+                        System.out.println("Nota no valida");
                         System.out.println();//Espacio
-                        System.out.print("Ingresa el siguiente número: ");
+                        System.out.print("Ingresa el otra nota: ");
                         nota_usu=leer.nextInt();leer.nextLine();//lectura del numero ingresado
 
                         notas_almacenadas[contador_para_indice]=nota_usu;//se ingresa la nota en la posicion del contador.
