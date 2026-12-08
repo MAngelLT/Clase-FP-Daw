@@ -1,0 +1,265 @@
+*{
+    margin: 0;
+    padding: 0;
+    /* border: solid 1px black; */
+    box-sizing: border-box;
+
+}
+a{
+    text-decoration: none;
+}
+
+
+.logo{
+    width: 55px;
+    height: auto;
+}
+
+
+
+ /* Formato movil*/
+    body {
+    display: flex;
+    flex-direction: column;   /* header, main y footer uno debajo de otro */
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    }
+
+    /* Css del header */
+    .cabecera{ 
+        border: 3px solid rgb(141, 12, 12);
+        display: flex;
+        background-color: aqua;
+
+        flex-wrap: wrap;
+        flex-direction: column;
+        justify-content: center; 
+        align-items: center; /*centra las cajas en horizontal*/
+        text-align: center; /*centra  el texto  en horizontal*/
+    }
+
+    .logo{ /* Cambios para el logo  */
+        display: flex;
+
+    }
+
+    .nombre-tienda{/* Cambios para el nombre de la tienda */
+        color: black;
+        margin: 5px 5px;
+
+        
+    }
+
+    .barra-navegacion{/*Cambios para las caja  barra de navegación */
+        border: solid 1px blue;
+        background-color: aquamarine;
+        margin: 5px 5px;
+         border: 3px solid rgb(141, 12, 12);
+        
+        
+
+    }
+    .barra-navegacion a{/*Cambios para las cajas dentro de la barra de navegación */
+        
+        margin: 5px 5px;
+
+    }
+    .menu-inicio{
+        margin: 10px 5px;
+
+    }
+
+    .menu-inicio, .boton{/* Cambios para las cajas de los botones y los botones en el menu usuario */
+        
+        border: 3px solid rgb(141, 12, 12); /* borde de la caja de los botones */
+        background-color:aquamarine;
+        
+        
+
+    }
+
+    .boton{
+        border-radius: 20%;
+        border: 1px solid white;   /* borde de los botones */
+        padding: 5px 5px;
+        
+    }
+
+
+
+
+
+
+/* , Todos los cambios dentro del main */
+    main{
+        border: 3px solid rgb(141, 12, 12);
+        background-color: rgb(214, 81, 81);
+        
+        
+        padding: 10px;
+        
+    }
+    .filtro , .c-central, .c-derecha{
+        margin:20px 5px;
+    }
+
+
+    .filtro{ /* columna izquierda */
+        background-color: rgb(121, 121, 190);
+        padding-left: 10px;
+        border: 3px solid rgb(141, 12, 12);
+        
+    }
+    .filtro ul{ /* espacio para las categorias */
+        margin:4px;
+        
+    }
+    .categorias{
+        padding-left:10px;
+        
+    }
+    .categorias a{
+        color: white;
+        text-decoration: none;
+    }
+    .filtro2{
+        padding: 10px 10px;
+        display: flex;
+        flex-direction: column;
+
+        
+    }
+    
+    .c-central{
+        background-color: rgb(111, 111, 252);
+        padding-left: 10px ;
+        padding: 10px 10px;
+        border: 3px solid rgb(141, 12, 12);
+
+    }
+    .producto{
+        text-align: center;
+        background-color: rgb(45, 45, 164);
+        border-radius: 8px;
+        margin: 10px;
+        
+    }
+
+    .c-derecha{
+        background-color: rgb(30, 30, 71);
+        padding-left: 10px;
+        border: 3px solid rgb(141, 12, 12);
+        
+    }
+    .bloque1, .bloque2{
+        padding: 20px 20px;
+
+
+    }
+    .bloque1 p, .bloque2 p{
+        font-size: small;
+        padding: 5px 10px;
+
+    }
+
+    .pie-pagina{
+        margin: 10px 10px;
+        border: 3px solid rgb(141, 12, 12);
+    }
+
+
+    
+    footer{
+        border: solid 1px green;
+        background-color: rgb(37, 124, 41);
+        padding-left: 10px;
+    }
+
+
+     /* Formato tablet*/
+@media screen and (min-width: 768px){
+    .cabecera{
+        flex-direction: row;          /* cabecera en fila */
+        justify-content: space-between;
+    }
+
+    .barra-navegacion{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Contenedor de tarjetas en fila con salto de línea */
+    .c-central{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    /* El titulo "Productos Destacados" ocupa todo el ancho arriba */
+    .c-central h2{
+        flex: 0 0 100%;
+    }
+
+    /* Tarjetas en 2 columnas  */
+    .producto{
+        flex: 0 0 46%;
+    }
+
+    /* Footer en 2 columnas */
+    footer{
+        display: flex;
+        flex-direction: row;
+    }
+
+    .pie-pagina{
+        flex: 1;
+    }
+}
+
+     /* Formato Ordenador*/
+@media screen and (min-width: 1024px){
+
+    .cabecera{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+    /* Las 3 columnas de main en fila */
+    #centro2{
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    /* Columna izquierda (18%), central (62%) y derecha (20%) */
+    .filtro{
+        flex-grow: 0; /*El elemento no crecerá aunque sobre espacio libre en el contenedor.*/
+
+        flex-shrink: 0;/*El elemento no se encogerá aunque falte espacio en el contenedor*/
+        flex-basis: 18%;/* tamaño inicial  según la dirección del flex */
+    }
+
+    .c-central{
+        flex: 0 0 62%;
+    }
+
+    .c-derecha{
+        flex: 0 0 20%;
+    }
+
+    /* Tarjetas en 4 columnas (descontando los 10px de margin por lado) */
+    .producto{
+        flex: 1 1 20%;
+
+        /* TODO:Medida temporal hasta añadir las imagenes para que no se vea tan aplastados los productos*/
+        min-height: 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
