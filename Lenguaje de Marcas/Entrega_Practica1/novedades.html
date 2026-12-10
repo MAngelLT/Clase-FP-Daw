@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/Entrega_Practica1/Forma.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Fuente de iconos de munu , lupa y carrito-->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <title>Practica 1</title>
+    </head>
+    <body>
+
+        <header class="cabecera">
+            <!-- logotipo, acompañado de un titulo -->
+            
+            <figure>
+                <img class="logo" src="/Entrega_Practica1/imagenes/image1Lorem.jpg" alt="Logo de la tienda">
+            </figure>
+
+            <h1 class="nombre-tienda">Tienda de Ejemplo</h1>
+            
+            <!-- lupa movil -->
+            <button type="button" class="icono-buscar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <!-- barra de navegacion -->
+            <nav class="barra-navegacion">
+                <a href="paginaWeb.html">Inicio</a>
+                <a href="">Ofertas</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="contacto.html">Contacto</a>
+                <!-- TODO: Falta crear otro html para vincular los enlaces-->
+            </nav>
+
+            <!-- Menu de usuario -->
+
+            <nav class="menu-inicio">
+                <!--botones para que el usuario se registre o ingrese -->
+                
+                <button class="boton"><a href="">Iniciar sesión</a></button> 
+                <button class="boton"><a href="">Registrarse</a></button>
+                <!-- TODO: Falta ñadir un icono de carrito-->
+                    <!-- icono de carrito de compra -->
+                <button type="button" class="icono-carrito">
+                
+                <i class="fa-solid fa-cart-plus"></i>
+                
+            </nav>
+
+        </header>
+
+        <main>
+
+            <div id="centro2"> <!-- Centro de la pagina web-->
+                <!-- Columna izquierda -->
+                <nav class="filtro">
+                    <!-- Filtros-->
+                    <h2>Categorías</h2>
+                    <div class="categorias">
+                        <ul><a href="">PC</a></ul>
+                        <ul><a href="">PS5</a></ul>
+                        <ul><a href="">Xbox</a></ul>
+                        <ul><a href="">Teléfono</a></ul>
+                    </div>
+                    <!--Filtros rápidos-->
+
+                    <nav class="filtro2">
+                        <h2>Filtros</h2>
+                        <div class="etiqueta1">
+                            <input type="checkbox" id="envio"> 
+                            <label for="envio">Envío gratis</label>
+                        </div>
+                        <div class="etiqueta1">
+                            <input type="checkbox" id="stock">
+                            <label for="stock">En stock</label>
+                        </div>
+                        
+                    </nav>
+
+
+                </nav>
+
+                <!-- Columna central-->
+
+                <section class="c-central">
+                    <h2>Contacto</h2>
+                    
+                    <!-- TODO: Falta añadir un formato formulario-->
+
+                    <h3>Ingresa tus datos</h3>
+
+                    <label for="nombre">Nombre:</label>
+                    <input id="nombre" name="nombre" type="text"> <br>
+                    <label for="correo">Correo Electronico:</label>
+                    <input id="correo" name="correo" type="text"><br>
+
+                    <label for="comentario">Comentario</label>
+                    <input id="comentario" name="comentario" type="text">
+
+
+
+                    
+
+
+                </section>
+                <!-- Columna derecha-->
+                <aside class="c-derecha">
+                    <div class="bloque1">
+                        <h3>¡¡Envío gratis!!</h3>
+                        <p>En todas las compras superiores a 50 Euros durante esta semana</p>
+                    </div>
+                    <div class="bloque2">
+                        <h3>Nuestras Ventajas</h3>
+                        <p>Garantía 3 años</p>
+                        <p>Devolución en 30 días</p>
+                        <p>Soporte tecnico 24/7</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+
+
+        <footer>
+            <div class="pie-pagina">
+                
+                <ul class="bloque1">
+                    <h2><b>Sobre la tienda</b></h2>
+                    <p>Tu tienda de confianza ...</p>
+                    <p>Aviso Legal</p>
+                    <p>Política de privacidad</p>
+                    <p>Condiciones de compra</p>
+                </ul>
+            </div>
+
+            <div class="pie-pagina">
+                
+                <ul class="bloque2">
+                    <h2><b>Atención al cliente</b></h2>
+                    <p>Email: soporte@mitienda.es</p>
+                    <p>Teléfono: +34 666666666</p>
+                    <p>Instagram | X |Youtube</p>
+                </ul>
+            </div>
+
+
+        </footer>
+        
+    </body>
+</html>

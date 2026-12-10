@@ -26,6 +26,21 @@ a{
     color: #fff;
     }
 
+    /*  Cambios cuando el Cursor pasa por encima*/
+    .barra-navegacion a:hover{
+        color: rgb(72, 3, 136);
+        background-color: #e3e3e3;
+        
+
+    }
+    .menu-inicio a:hover{
+        color: rgb(72, 3, 136);
+        background-color: #e3e3e3;
+        
+
+    }
+
+
     /* Css del header */
     .cabecera{ 
         border: 3px solid rgb(141, 12, 12);
@@ -63,6 +78,7 @@ a{
     .barra-navegacion a{/*Cambios para las cajas dentro de la barra de navegación */
         
         margin: 5px 5px;
+        
 
     }
     .menu-inicio{
@@ -202,7 +218,7 @@ a{
         flex: 0 0 100%;
     }
 
-    /* Tarjetas en 2 columnas  */
+    /* Productos en 2 columnas  */
     .producto{
         flex: 0 0 46%;
     }
@@ -215,6 +231,14 @@ a{
 
     .pie-pagina{
         flex: 1;
+    }
+
+    .formulario{
+        display: flex;
+        flex-direction: column;
+        margin: 10px 10px;
+        
+
     }
 }
 
@@ -261,5 +285,11 @@ a{
         flex-direction: column;
         justify-content: center;
         align-items: center;
+    }
+
+    .formulario{
+        display: flex;
+        flex-direction: column;
+
     }
 }
