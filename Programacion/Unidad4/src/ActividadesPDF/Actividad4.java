@@ -1,16 +1,24 @@
-package ActividadesPDF;
+package Unidad4.src.ActividadesPDF;
 
 import java.util.Scanner;
 
 public class Actividad4 {
+    
+        // 1) Desarrolla un programa en Java que permita gestionar las calificaciones de 10 alumnos de una clase. Las notas
+        // se almacenarán en un array de enteros. El programa deberá mostrar un menú para cada acción:
+        // ● Solicitar por teclado las notas de los 10 alumnos, comprendidas entre 0 y 10.
+        // ● Mostrar todas las notas almacenadas.
+        // ● Calcular la nota media de la clase. Si no hay notas dará un error.
+        // ● Mostrar la nota más alta y la más baja.
+        // ● Indicar cuántos alumnos han aprobado y cuántos han suspendido.
 
 
     public static void main(String[] args) {
         
-        double []notas_almacenadas={0};
+        int []notas_almacenadas={0,0,0,0,0,0,0,0,0,0};
         int contador_para_indice=0;
         int contador=0;
-        int media=0;
+        double media=0;
         double suma=0;
         double notaAlta=0;
         double notaBaja=10;
@@ -34,25 +42,30 @@ public class Actividad4 {
             
             
             if(leer_usu==1){ // ingresa las notas 
+                //ponemos todo a cero por si se vuelven a ingresar
+                contador_para_indice=0;
+                contador=0;
+                suma=0;
+                notaAlta=0;
+                notaBaja=10;
+                cantAprob=0;
+                cantSusp=0;
+                
                 System.out.print("Ingresa las notas y sales con -1 : ");
                 
                 
-                while (leer_usu!=-1){
+                while (contador_para_indice<10){
                     System.out.print("Ingresa una nota: ");
-                    double nota_usu=leer.nextInt();leer.nextLine(); //lector de notas
+                    int nota_usu=leer.nextInt();leer.nextLine(); //lector de notas
                     
-                    if (nota_usu>10||nota_usu<-1){
+                    if (nota_usu>10||nota_usu<0){
 
                         System.out.println("El número ingresado no es válido");
                         
                     }else{
-                        //notas que van desde el -1 - 10
+                        //notas que van desde el 0 - 10
 
-                        System.out.println("Nota no valida");
-                        System.out.println();//Espacio
-                        System.out.print("Ingresa el otra nota: ");
-                        nota_usu=leer.nextInt();leer.nextLine();//lectura del numero ingresado
-
+                        
                         notas_almacenadas[contador_para_indice]=nota_usu;//se ingresa la nota en la posicion del contador.
                         System.out.println("Nota almacenada correctamente!!");
                         contador_para_indice++;//complemento del indice para almacenar las notas en diferentes posiciones
@@ -61,16 +74,15 @@ public class Actividad4 {
                         suma=suma+nota_usu; //parte de la media
                         if(nota_usu>=5){//notas mayores de 5
                             cantAprob++;
-                        }
-                        else if(nota_usu>5){
+                        }else{ //el resto son suspensos
                             cantSusp++;
                         }
 
-                        if(notaAlta>nota_usu){
+                        if(nota_usu>notaAlta){
                             notaAlta=nota_usu;//guarda la nota mas alta
 
                         }
-                        else if (notaBaja< nota_usu){
+                        if (nota_usu<notaBaja){
                             notaBaja=nota_usu; //guarda la nota mas baja que ingrese
                         }
                     }
@@ -91,6 +103,9 @@ public class Actividad4 {
                         
                             System.out.print(notas_almacenadas[i]+" ,");
                         } 
+                        System.out.println();//salto de lnea
+
+
                     }else{
                         System.out.println("No hay notas almacenadas");
                     }
@@ -100,34 +115,32 @@ public class Actividad4 {
 
             }
 
-            else if(leer_usu==3){//calacula la media de las notas almacenadas
+            else if(leer_usu==3){//calcula la media de las notas almacenadas
 
-                try{
-
-                    
-                    media=(int)suma/contador;
+                if (contador!=0){
+                    media=suma/contador;
                     System.out.println("Las media de las notas almacenadas son : "+media);
-
-                    
-                }catch(Exception e){
-                    System.out.println("Error al dividir por 0 "+ e.getMessage());
-                    System.out.println("No hay notas almacendas");
+                }else{
+                    System.out.println("Error, no hay notas almacenadas");
                 }
 
             }
             
-            else if(leer_usu==4){
-                System.out.println("La nota más alta almacenada es : "+notaAlta);
-                System.out.println("La nota más baja almacenada es : "+notaBaja);
+            else if(leer_usu==4){//Nota más baja y más alta
+                if (contador!=0){  //solo si hay notas
+                    System.out.println("La nota más alta almacenada es : "+notaAlta);
+                    System.out.println("La nota más baja almacenada es : "+notaBaja);
+                }else{
+                    System.out.println("No hay notas almacenadas");
+                }
             }
 
-            else if(leer_usu==5){
+            else if(leer_usu==5){//Cantidad de aprobados y suspensos
                 System.out.println("La cantidad de alumnos que han Aprobados son : "+cantAprob);
                 System.out.println("La cantidad de alumnos que han Suspendido son: "+cantSusp);
             }
             else{
-                System.out.print("Inngresa una de las opciones disponibles: ");
-                leer_usu=leer.nextInt();leer.nextLine();
+                System.out.println("Esa opción no está disponible");
 
             }
             System.out.println("=================================================================");

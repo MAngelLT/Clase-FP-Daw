@@ -1,6 +1,8 @@
-package ActividadesPDF;
+package Unidad4.src.ActividadesPDF;
 
 public class Actividad3 {
+
+    //Actividad Suma de 2 matrices
 
 
     public static void main(String[] args) {
