@@ -125,6 +125,8 @@ public class Batalla {
         }
     }
     
+    // TODO: Para eliminar un personaje  del vector  creo una nueva lista mas pequeña donde se almacena los que siguen vivos
+    // for y si no esta vacio se copia en la posicion. 
     // Falta crear un metodo para eliminar a los que pierden añadiendolo a otra lista(perdedores)
 
     public void EliminaPerdedor(){
