@@ -112,7 +112,7 @@ public class Batalla {
             }
             if(h1.estaVivo()){
                 System.out.print("El ganador es:");
-                h1.ImprimirInf();
+                h1.ImprimirInf();//imprime la inf si h1 esta vivo
                 //añadir el metodo que elimina al orco
             }else{
                 System.out.print("El ganador es:");
@@ -126,6 +126,34 @@ public class Batalla {
     }
     
     // Falta crear un metodo para eliminar a los que pierden añadiendolo a otra lista(perdedores)
+
+    public void EliminaPerdedor(){
+        int cont_indice=0;
+        Personaje[] perdedores=new Personaje[humano.length+orco.length];
+        for(int i=0;i<humano.length;i++){
+
+        
+            if(humano[i].getVida()==0){//Si uno de los humanos tiene vida 0
+                cont_indice++;
+                perdedores[cont_indice]=humano[i]; // guarda el perdedor en otro vector
+                
+            }
+
+            //revisarlo!!!!
+
+            if(humano[i]==null){ //si hay un indice vacio
+
+                for(int j=0; j<humano.length;j++){//recorre la lista de nuevo
+                    humano[i+1]=humano[i-1];// el que esta a la izq de de null se mueve donde esta null
+                        
+                }
+
+                humano[humano.length]=humano[humano.length-1];//se reduce el vector en uno y evita que el condicional 
+
+            }
+            
+        }   
+    }
     // ver si crear otra lista para los vencedores(registro?) o llamar a la lista resultante de la pelea
     public static void main(String[] args) {
         
@@ -133,7 +161,7 @@ public class Batalla {
 
         b1.crearListaPersonajes();
         b1.mostrarLista();
-        b1.IniciarBatalla();
+        // b1.IniciarBatalla();
 
 
         
