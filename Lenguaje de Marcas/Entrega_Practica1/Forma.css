@@ -1,4 +1,5 @@
 *{
+    /* Elimina reinicia los margenes y rellenos por defecto */
     margin: 0;
     padding: 0;
     /* border: solid 1px black; */
@@ -6,125 +7,146 @@
 
 }
 a{
+    /* Eliminamos los enlaces subrayadoss y le damos el color a las letras */
     text-decoration: none;
+    color: #e9d5ff;
 }
 
 
 .logo{
+    /* Se fja el ancho y se deja el alto en automatico para evitar que se deforme */
     width: 55px;
     height: auto;
 }
 
 
 
- /* Formato movil*/
+ /* FORMATO MOVIL ; Todos los ajustes base seran para la version movil*/
     body {
     display: flex;
     flex-direction: column;   /* header, main y footer uno debajo de otro */
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #fff;
+    min-height: 100vh;  /*  Ocupa como min el 100% de la pantalla*/
+    font-family: Arial, sans-serif; /*Tipo de fuente(letra)  */
+    color: #ffffff;
+    background-color: #121216;
     }
 
-    /*  Cambios cuando el Cursor pasa por encima*/
+    /*  Cambios cuando el Cursor pasa por encima(letra y fondo)*/
     .barra-navegacion a:hover{
-        color: rgb(72, 3, 136);
-        background-color: #e3e3e3;
+        color: #ffffff;
+        background-color: #9333ea;
         
-
     }
+
     .menu-inicio a:hover{
-        color: rgb(72, 3, 136);
-        background-color: #e3e3e3;
-        
+        color: #ffffff;
+        background-color: #a855f7;
 
     }
 
 
     /* Css del header */
     .cabecera{ 
-        border: 3px solid rgb(141, 12, 12);
+        /* border: 3px solid rgb(141, 12, 12); */
         display: flex;
-        background-color: aqua;
-
-        flex-wrap: wrap;
+        background-color: #16161c;
+        border-bottom: 2px solid #9333ea;
+        flex-wrap: wrap; /* permite que las cajas "hijo" pasen a la siguiente linea si no quepan en una linea */
         flex-direction: column;
         justify-content: center; 
         align-items: center; /*centra las cajas en horizontal*/
         text-align: center; /*centra  el texto  en horizontal*/
     }
 
-    .logo{ /* Cambios para el logo  */
+    .logo{
+        /* Cambios para el logo  */
         display: flex;
 
     }
 
-    .nombre-tienda{/* Cambios para el nombre de la tienda */
-        color: black;
+    .nombre-tienda{/* Cambios para el color de la letra y el margen del titulo de la tienda */
+        color: #ffffff;
         margin: 5px 5px;
 
         
     }
 
     .barra-navegacion{/*Cambios para las caja  barra de navegación */
-        border: solid 1px blue;
-        background-color: aquamarine;
+        border: 2px solid #7e22ce;
+        background-color: #1e1e26;
         margin: 5px 5px;
-         border: 3px solid rgb(141, 12, 12);
+        /* border: 3px solid rgb(141, 12, 12); */
         
         
 
     }
     .barra-navegacion a{/*Cambios para las cajas dentro de la barra de navegación */
-        
+        /* CAmbia el color de los enlaces y le añade un margen */
+        color: #f3e8ff;
         margin: 5px 5px;
         
 
     }
-    .menu-inicio{
+    .menu-inicio{/* Margen para la caja de menu de inicio */
         margin: 10px 5px;
 
     }
 
     .menu-inicio, .boton{/* Cambios para las cajas de los botones y los botones en el menu usuario */
         
-        border: 3px solid rgb(141, 12, 12); /* borde de la caja de los botones */
-        background-color:aquamarine;
+        border: 2px solid #9333ea; /* borde de la caja de los botones */
+        background-color:#241933;
         
         
 
     }
 
-    .boton{
-        border-radius: 20%;
-        border: 1px solid white;   /* borde de los botones */
+    .boton{/* Aspecto de los botones(iniciar sesion , registrarse-..) */
+        border-radius: 20%; /* borde redondo */
+        border: 1px solid #c084fc;  /* borde de los botones */
+        background-color: #7e22ce;
+        color: #ffffff;
         padding: 5px 5px;
         
     }
+    .boton a{/*  cambia el color de los enlaces a blanco*/
+        color: #ffffff;
+    }
+    .icono-buscar,.icono-carrito{
+        /*  estilo de los iconos /color ,fondo, relleno.)*/
+        background-color: #241933;
+        color: #c084fc;
+        border: 1px solid #9333ea;
+        padding: 5px 8px;
+    }
 
 
 
 
 
 
-/* , Todos los cambios dentro del main */
+        /* Cambios del Main */
     main{
-        border: 3px solid rgb(141, 12, 12);
-        background-color: rgb(214, 81, 81);
-        
-        
+        /*  Estilo del main*/
+        /* border: 3px solid rgb(141, 12, 12); */
+        border: 2px solid #3b2654;
+        background-color: #121216;
+        color: #ffffff;
         padding: 10px;
         
     }
     .filtro , .c-central, .c-derecha{
-        margin:20px 5px;
+        /*  Margen de las 3 columnas del main*/
+        margin:20px 5px;/*  alto-bajo, izq-derch*/
     }
 
 
     .filtro{ /* columna izquierda */
-        background-color: rgb(121, 121, 190);
+        /*  Estilo*/
+        background-color: #1b1b22;
+        color: #e5e7eb;
         padding-left: 10px;
-        border: 3px solid rgb(141, 12, 12);
+        border: 2px solid #6b21a8;
         
     }
     .filtro ul{ /* espacio para las categorias */
@@ -132,108 +154,167 @@ a{
         
     }
     .categorias{
+        /*  rellono izquierdo para separar de su caja*/
         padding-left:10px;
         
     }
+
+    /* Enlaces de Categoria */
     .categorias a{
-        color: white;
+        /*  Estilo*/
+        color: #e9d5ff;
         text-decoration: none;
     }
+    .categorias a:hover{
+        /*  Color de letra al pasar el mouse por encima*/
+        color: #a855f7;
+    }
+
+    /* Filtro */
     .filtro2{
         padding: 10px 10px;
         display: flex;
-        flex-direction: column;
+        flex-direction: column;/* Los filtros con sus cajas van uno debajo del otro */
 
         
     }
     
+
+    /*  Columna Central del main*/
     .c-central{
-        background-color: rgb(111, 111, 252);
+        /*  Estilo de la columna central*/
+        background-color: #1b1b22;
+        color: #ffffff;
         padding-left: 10px ;
         padding: 10px 10px;
-        border: 3px solid rgb(141, 12, 12);
+        border: 2px solid #9333ea;
 
     }
+    .c-central h2,.c-central h3{/*Color de los titulos   */
+        color: #ffffff;
+    }
+
+    /*  Zona de Productos de la Tienda*/
     .producto{
-        text-align: center;
-        background-color: rgb(45, 45, 164);
-        border-radius: 8px;
+        /*  Estilo */
+        text-align: center; /*letra centrada  */
+        background-color: #24242e;
+        border-radius: 8px; /* bordes redondos */
+        border: 1px solid #7e22ce;
         margin: 10px;
+        color: #ffffff;
         
     }
+    .producto img{
+        /*  Ajustes de las imgs de los productos*/
+        
+        padding-top: 50px; /* relleno de arriba */
+        width: auto;/* se adapta al ancho de la img del producto */
+        height: 550px; /*altura de las img  */
+        
+        border-radius: 6px; /*  borde redondo*/
+    }
 
+    /*  Columna Derecha del Main*/
     .c-derecha{
-        background-color: rgb(30, 30, 71);
+        /*  Estilo de la columna derecha*/
+        color: #e5e7eb;
+        background-color: #1b1b22;
         padding-left: 10px;
-        border: 3px solid rgb(141, 12, 12);
+        border: 2px solid #6b21a8;
+        /* border: 3px solid rgb(141, 12, 12); */
         
     }
+    
     .bloque1, .bloque2{
-        padding: 20px 20px;
-
-
+        padding: 20px 20px;/*  espacio del relleno de los bloques*/
     }
-    .bloque1 p, .bloque2 p{
+    .bloque1{
+        /*  estilo del bloque 1*/
+        background-color: #2b1842;
+        color: #ffffff;
+    }
+    .bloque1 h3,.bloque2 h3{/*  Estilo del titulo de los bloques*/
+        color: #c084fc;
+    }
+    .bloque1 p, .bloque2 p{/* Estilo de los parrafos de los bloques  */
+        color: #d8b4fe;
         font-size: small;
         padding: 5px 10px;
 
     }
 
-    .pie-pagina{
+    /* Pie de Página */
+
+    .pie-pagina{/*Estilo de las cajas del  pie de página  */
         margin: 10px 10px;
-        border: 3px solid rgb(141, 12, 12);
+        background-color: #17171d;
+        color: #e5e7eb;
+        border: 2px solid #6b21a8;
+        /* border: 3px solid rgb(141, 12, 12); */
+    }
+    .pie-pagina h2{/* Estilo del titulo del pie pag */
+        color: #c084fc;
+    }
+    /* Estilo de los enlaces al pasar el mouse  */
+    .pie-pagina a:hover{
+        color: #a855f7;
+        text-decoration: underline;/* se subraya */
     }
 
-
     
-    footer{
-        border: solid 1px green;
-        background-color: rgb(37, 124, 41);
+    footer{/*  Estilo general del pie de pagina */
+        border: solid 2px #9333ea;
+        background-color: #0e0e12;
         padding-left: 10px;
     }
 
 
-     /* Formato tablet*/
+/* Formato tablet de la Pagina Web*/
 @media screen and (min-width: 768px){
+    /*  cabecera de tablet*/
     .cabecera{
-        flex-direction: row;          /* cabecera en fila */
-        justify-content: space-between;
+        flex-direction: row;          /* cajas de cabecera en fila */
+        justify-content: space-between; /*  añadde espacio entre de las cajas*/
     }
 
     .barra-navegacion{
+        /* Distribucion de la barra de navegacion */
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-wrap: wrap; /*  salto de linea si no quepan*/
+        justify-content: center; /*  contenido centrado*/
     }
 
-    /* Contenedor de tarjetas en fila con salto de línea */
+    /* Contenedor de cajas de los productos en fila con salto de línea */
     .c-central{
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: wrap;/* Los productos se coloca en linea */
         justify-content: space-between;
     }
 
-    /* El titulo "Productos Destacados" ocupa todo el ancho arriba */
+    /* El titulo "Productos Destacados" ocupa todo el ancho arriba  haciendo que los productos empiezen debajo*/
     .c-central h2{
-        flex: 0 0 100%;
+        flex: 0 0 100%; /*  flex basic*/
     }
 
     /* Productos en 2 columnas  */
     .producto{
-        flex: 0 0 46%;
+        /*  Los productos ocupan un 46 porciento del main */
+        flex: 0 0 46%;/* flex (grow, shrink, basic) */
     }
 
     /* Footer en 2 columnas */
     footer{
         display: flex;
-        flex-direction: row;
+        flex-direction: row;/*pasa  las cjas a fila  */
     }
 
-    .pie-pagina{
-        flex: 1;
+    .pie-pagina{/* Los bloques ocupan el espacio disponible, al ser dos se lo reparten igual*/
+        flex: 1; /* flex (grow, shrink, basic) */
+        
     }
 
-    .formulario{
+    .formulario{/* Los contenedores de formulario se organizan en columnas */
         display: flex;
         flex-direction: column;
         margin: 10px 10px;
@@ -242,52 +323,66 @@ a{
     }
 }
 
-     /* Formato Ordenador*/
+    /* Formato Ordenador de la Pagina Web*/
 @media screen and (min-width: 1024px){
 
     .cabecera{
+        /* Organizacion de cabecera */
         display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
+        flex-direction: row;/*  Se organiza en filas */
+        flex-wrap: wrap; /* las cajas se pueden ir a otra linea */
         justify-content: space-between;
-        align-items: center;
+        align-items: center; /* se centra en vertical si esta con flex-direction: row; */
     }
+   
+   
+   
+    /*Main */
     /* Las 3 columnas de main en fila */
-    #centro2{
+    #centro2{/* Estilo de las columnas*/
         display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+        flex-direction: row;/*los organiza en horizontal(fila) */
+        align-items: flex-start;/* Las cajas empizan arriba con l tamaño se su contenido */
     }
 
+    /* Tamaño de las columnas*/
     /* Columna izquierda (18%), central (62%) y derecha (20%) */
-    .filtro{
+    .filtro{/*Columna izq */
         flex-grow: 0; /*El elemento no crecerá aunque sobre espacio libre en el contenedor.*/
 
         flex-shrink: 0;/*El elemento no se encogerá aunque falte espacio en el contenedor*/
         flex-basis: 18%;/* tamaño inicial  según la dirección del flex */
     }
 
-    .c-central{
+    .c-central{/* Columna central*/
         flex: 0 0 62%;
     }
 
-    .c-derecha{
+    .c-derecha{/* Columna izq*/
         flex: 0 0 20%;
     }
 
-    /* Tarjetas en 4 columnas (descontando los 10px de margin por lado) */
+    /* Productos en 4 columnas  */
     .producto{
-        flex: 1 1 20%;
+        /*Organizacion de los productos */
 
-        /* TODO:Medida temporal hasta añadir las imagenes para que no se vea tan aplastados los productos*/
-        min-height: 160px;
+        flex: 0 0 21%;
         display: flex;
-        flex-direction: column;
-        justify-content: center;
+        flex-direction: column;/* se organiza en ciolumnas*/
+        justify-content: space-between;
         align-items: center;
+    }
+    .producto img{
+        /* Configuracion de las img(tamaño, relleno , borde)*/
+        width: 100%;     
+        height: 300px;   /* altura fija para todas las img */
+        padding-top: 0;
+        border-radius: 6px;
+
     }
 
     .formulario{
+        /* Formularios con una orienracion en columna*/
         display: flex;
         flex-direction: column;
 
