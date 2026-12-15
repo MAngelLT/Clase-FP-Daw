@@ -46,21 +46,21 @@ public class Batalla {
         humano[0].setNombre("Arthur");
         humano[0].setVida(100);
         humano[0].setTipo(Tipo.Caballero);
-        humano[0].setAtaque(14);
+        humano[0].setAtaque(44);
         humano[0].setDefensa(20);
 
-        humano[1]=new Personaje("Grid",100,Tipo.Caballero,16,20);
-        humano[2]=new Personaje("Braham",70,Tipo.Mago,40,10);
-        humano[3]=new Personaje("Mago2",100,Tipo.Mago,46,10);
-        humano[4]=new Personaje("Krauel",150,Tipo.Caballero,25,15);
-        humano[5]=new Personaje("Cris",100,Tipo.Caballero,15,10);
+        humano[1]=new Personaje("Grid",100,Tipo.Caballero,36,20);
+        humano[2]=new Personaje("Braham",70,Tipo.Mago,90,10);
+        humano[3]=new Personaje("Mago2",100,Tipo.Mago,86,10);
+        humano[4]=new Personaje("Krauel",150,Tipo.Caballero,45,15);
+        humano[5]=new Personaje("Cris",100,Tipo.Caballero,65,10);
 
 
         //Lista de Orcos
         orco= new Personaje[3];
         //se añade el primer orco
         
-        orco[0]= new Personaje("Orco Jefe", 300, Tipo.Orco,40,30);
+        orco[0]= new Personaje("Orco Jefe", 300, Tipo.Orco,60,30);
         orco[1]= new Personaje("Orco esbirro", 250, Tipo.Orco,30,15);
         orco[2]= new Personaje("Orco esbirro2", 250, Tipo.Orco,30,15);
 
@@ -85,24 +85,36 @@ public class Batalla {
 
     public void IniciarBatalla(){
         //Creamos un indice para elegir al luchador aleatorio de cada lista
-        int indAleatoriohumano=(int)(Math.random()*humano.length);//tiene un maximo depociciones que tiene el vector
-        int indAleatorioOrco=(int)(Math.random()*orco.length);
+        int indAleatoriohumano;
+        int indAleatorioOrco;
+        int turnoaleatorio;
+        Personaje h1 =null;
+        Personaje o1 =null;
         
-
-
 
         // La batalla sigue hasta que una lista este vacia(no queden oponentes)
         while (humano.length > 0 && orco.length > 0) {
-            int turnoaleatorio=(int) (Math.random()*2); //solo puede salir 0 o 1
-
-            // Variables de los dos que pelean ahora
-            Personaje h1 = humano[indAleatoriohumano];
-            Personaje o1 = orco[indAleatorioOrco];
+            //se crea un valor aleatorio que funcionara como indice
+            indAleatorioOrco=(int)(Math.random()*orco.length);//tiene un maximo de posiciones que tiene el vector
+            indAleatoriohumano=(int)(Math.random()*humano.length);//tiene un maximo de posiciones que tiene el vector
+            
+            //Condicional para que el sobreviviente siga peleando y ademas buscar un indice con la nueva lista (más pequeña) de peleadores(sin el perdedor anterior)
+            if(h1==null || h1.estaVivo()==false){
+                // Se añade un valor aleatorio a humano
+                h1 = humano[indAleatoriohumano];
+            }if(o1==null|| o1.estaVivo()==false){
+                // Se añade un valor aleatorio a orco
+                o1 = orco[indAleatorioOrco];
+            }
+            
+            System.out.println("===================================================================");
             System.out.println("Combate: " + h1.getNombre() + " VS " + o1.getNombre());
             System.out.println();//salto
             
             // El combate sigue mientras los dos estén vivos
             while (h1.estaVivo() && o1.estaVivo()) {
+                turnoaleatorio=(int) (Math.random()*2); //esta dentro del while para evitar que solo ataque un lado
+
                 // Al ser al azar no pelean por turnos 
                 if (turnoaleatorio==0) {//si el turno es 0 ataca el humano
                     h1.atacar(o1);
@@ -110,58 +122,92 @@ public class Batalla {
                     o1.atacar(h1);
                 }
             }
+
+            //Revision del Ganador
             if(h1.estaVivo()){
                 System.out.print("El ganador es:");
                 h1.ImprimirInf();//imprime la inf si h1 esta vivo
-                //añadir el metodo que elimina al orco
+                //Si el humano gana se elimina al orco de la lista
+                orco= eliminarPerdedor(orco, o1); //la lista devuelta se guarda en orco
             }else{
                 System.out.print("El ganador es:");
                 o1.ImprimirInf();
-                //añadir el metodo que elimina al humano
-            }
-            
-
-
+                System.out.println("===================================================================");
+                System.out.println();//salto de linea 
+                //Si el orco gana se elimina al humano de la lista
+                humano= eliminarPerdedor(humano, h1);//la lista devuelta se guarda en humano
+            }   
         }
+
+        //Después de que una de las listas este vacia
+
+        //Se declara ganador al grupo sobreviviente
+        if (humano.length==0){
+            System.out.println("--------------------------------------------------------");
+            System.out.println("");
+            System.out.println("Los ganadores son.... ¡¡LOS ORCOS!!");
+            System.out.println("");
+            mostrarVencedor();
+            System.out.println("--------------------------------------------------------");
+        }
+        if(orco.length==0){
+             System.out.println("--------------------------------------------------------");
+            System.out.println("");
+            System.out.println("Los ganadores son ¡¡LOS HUMANOS!!");
+            System.out.println("");
+            mostrarVencedor();
+            System.out.println("--------------------------------------------------------");
+        }
+        
     }
     
-    // Falta crear un metodo para eliminar a los que pierden añadiendolo a otra lista(perdedores)
 
-    public void EliminaPerdedor(){
-        int cont_indice=0;
-        Personaje[] perdedores=new Personaje[humano.length+orco.length];
-        for(int i=0;i<humano.length;i++){
+        // Método para eliminar al perdedor
+        // Recibe la lista y el personaje que perdió, y devuelve una lista nueva sin él
+    public Personaje[] eliminarPerdedor(Personaje[] lista, Personaje perdedor) {
 
-        
-            if(humano[i].getVida()==0){//Si uno de los humanos tiene vida 0
-                cont_indice++;
-                perdedores[cont_indice]=humano[i]; // guarda el perdedor en otro vector
-                
+        // Se crea lista de supervivientes tiene una posición menos para guardar a los restantes
+        Personaje[] supervivientes = new Personaje[lista.length - 1];
+
+        int indiceCopia = 0; // posición donde vamos guardando en la lista nueva
+
+        for (int i = 0; i < lista.length; i++) {//Recorre la lista del perdedor
+            // Condicional para copiar a todos menos al perdedor
+            if (lista[i] != perdedor) {
+                supervivientes[indiceCopia] = lista[i];
+                indiceCopia++;
             }
+        }
 
-            //revisarlo!!!!
-
-            if(humano[i]==null){ //si hay un indice vacio
-
-                for(int j=0; j<humano.length;j++){//recorre la lista de nuevo
-                    humano[i+1]=humano[i-1];// el que esta a la izq de de null se mueve donde esta null
-                        
-                }
-
-                humano[humano.length]=humano[humano.length-1];//se reduce el vector en uno y evita que el condicional 
-
-            }
-            
-        }   
+        return supervivientes; // Devuelve la lista sin el perdedor
     }
-    // ver si crear otra lista para los vencedores(registro?) o llamar a la lista resultante de la pelea
+
+    public void mostrarVencedor(){
+        System.out.println("Los ganadores sobrevivientes son:");
+        if(orco.length==0){
+
+            System.out.println("-------------Humanos------------" );
+            for(int i=0;i<humano.length;i++){ //recorremos el vector de Personajes 
+
+                // Usamos un metodo de la clase Personaje para mostrar el contenido dentro del Personaje en i
+                humano[i].ImprimirInf();  
+            }
+        }
+        if(humano.length==0){
+            System.out.println("-------------Orcos------------");
+            for (int i = 0; i < orco.length; i++) {
+                orco[i].ImprimirInf();
+            }
+        }
+            
+    }
     public static void main(String[] args) {
         
-        Batalla b1=new Batalla();
+        Batalla b1=new Batalla();//Donde pelean
 
-        b1.crearListaPersonajes();
-        b1.mostrarLista();
-        // b1.IniciarBatalla();
+        b1.crearListaPersonajes();//Se crean los participantes
+        b1.mostrarLista();//Se muestra la lista de todos los participantes de la lucha
+        b1.IniciarBatalla();//Inicia la batalla
 
 
         

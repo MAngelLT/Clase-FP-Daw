@@ -1,4 +1,4 @@
-package Matemáticas;
+package Utilidades2.src.Matemáticas;
 public class Matemáticas {
 
     public static int sumar(int a, int b) {
