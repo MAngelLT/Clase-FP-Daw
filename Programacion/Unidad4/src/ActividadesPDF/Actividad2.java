@@ -1,4 +1,4 @@
-package Unidad4.src.ActividadesPDF;
+package ActividadesPDF;
 
 import java.util.Scanner;
 

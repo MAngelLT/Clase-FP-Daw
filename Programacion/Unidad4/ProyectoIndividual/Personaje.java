@@ -82,8 +82,8 @@ public class Personaje {
     }
 
     //Métodos 
-    public void atacar(Personaje enemigo){//ingresa al enemigo que ataca
-        int danio=this.ataque-enemigo.getDefensa();//
+    public void atacar(Personaje enemigo){//ingresa al enemigo que atacará 
+        int danio=this.ataque-enemigo.getDefensa();// daño real que recibe el enemigo al pasar por su defensa
         if(danio>0){//si la defensa supera la armadura
             enemigo.setVida(enemigo.getVida()-danio);//le resta vida
         }
@@ -91,7 +91,7 @@ public class Personaje {
     }
 
     public boolean estaVivo(){
-        if (vida<=0){
+        if (vida<=0){ //si la vida es 0 o menos no esta vivo
             return false;
         }else{
             return true;
