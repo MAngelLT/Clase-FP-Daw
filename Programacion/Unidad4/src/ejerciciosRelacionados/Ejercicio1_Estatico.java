@@ -1,4 +1,4 @@
-package Unidad4.src.ejerciciosRelacionados;
+package ejerciciosRelacionados;
 
 import java.util.Scanner;
 
@@ -24,7 +24,7 @@ public class Ejercicio1_Estatico {
     public static void main(String[] args) {
 
         Scanner leer=new Scanner(System.in);
-        Ejercicio1a pila=new Ejercicio1a();//creamos la pila
+        Ejercicio1_Estatico pila=new Ejercicio1_Estatico();//creamos la pila
         int leer_usu=0;
 
         while (leer_usu!=-1){
@@ -38,30 +38,40 @@ public class Ejercicio1_Estatico {
             System.out.println("------------------------------------------");
 
             if(leer_usu==1){//Inserta un numero
+
                 if(pila.total<pila.vector.length){ //controlamos que no este llena
+
                     System.out.print("Ingresa un numero : ");
                     int num_usu=leer.nextInt();leer.nextLine();
                     pila.push(num_usu);
                     System.out.println("Número almacenado correctamente!!");
+
                 }else{
                     System.out.println("La lista esta llena");
                 }
             }
             else if(leer_usu==2){//Elimina un numero
+
                 if(pila.total>0){ //controlamos que no este vacia
                     System.out.println("Se ha eliminado el numero : "+ pila.pop());
                 }else{
                     System.out.println("La lista esta vacia");
                 }
+
             }
             else if(leer_usu==3){//Muestra la pila
+
                 for(int i=0;i<pila.total;i++){ 
+                    
                     System.out.print(pila.vector[i]+" ,");
                 }
                 System.out.println();
                 System.out.println("Total de numeros : "+pila.total);
+
             }
+
             else if(leer_usu!=-1){//salir
+
                 System.out.println("Esa opcion no es valida");
             }
         }

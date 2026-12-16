@@ -1,11 +1,11 @@
-package Unidad4.src.ejerciciosRelacionados;
+package ejerciciosRelacionados;
 
 import java.util.Scanner;
 
 public class Ejercicio1_Dinamico {
 
     // Pila con vector dinamico. Cambia de tamaño al insertar y borrar.
-    // El atributo total solo es informativo.
+    
 
     int []vector=new int[0];//empieza vacio
     int total=0;
@@ -22,8 +22,10 @@ public class Ejercicio1_Dinamico {
     }
 
     public int pop(){
+
         int eliminado=vector[vector.length-1];//el ultimo
         int []nuevo=new int[vector.length-1];//una posicion menos
+        
         for(int i=0;i<nuevo.length;i++){
             nuevo[i]=vector[i];
         }
@@ -35,7 +37,7 @@ public class Ejercicio1_Dinamico {
     public static void main(String[] args) {
 
         Scanner leer=new Scanner(System.in);
-        Ejercicio1b pila=new Ejercicio1b();//creamos la pila
+        Ejercicio1_Dinamico pila=new Ejercicio1_Dinamico();//creamos la pila
         int leer_usu=0;
 
         while (leer_usu!=-1){

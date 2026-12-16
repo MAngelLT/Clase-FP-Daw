@@ -1,4 +1,4 @@
-package Unidad4.src.ejerciciosRelacionados;
+package ejerciciosRelacionados;
 
 import java.util.Scanner;
 
