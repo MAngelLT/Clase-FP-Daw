@@ -7,8 +7,6 @@ enum Tipo{
 public class Personaje {
 
 
-
-
     //atributos 
     private String nombre;
     private int vida;

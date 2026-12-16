@@ -51,7 +51,7 @@ public class Batalla {
 
         humano[1]=new Personaje("Grid",100,Tipo.Caballero,36,20);
         humano[2]=new Personaje("Braham",70,Tipo.Mago,90,10);
-        humano[3]=new Personaje("Mago2",100,Tipo.Mago,86,10);
+        humano[3]=new Personaje("Mago2",70,Tipo.Mago,86,10);
         humano[4]=new Personaje("Krauel",150,Tipo.Caballero,45,15);
         humano[5]=new Personaje("Cris",100,Tipo.Caballero,65,10);
 
@@ -65,7 +65,8 @@ public class Batalla {
         orco[2]= new Personaje("Orco esbirro2", 250, Tipo.Orco,30,15);
 
     }
-    //metodos
+
+
     public void mostrarLista(){
         System.out.println("Los personajes de esta lista son:");
 
@@ -92,7 +93,7 @@ public class Batalla {
         Personaje o1 =null;
         
 
-        // La batalla sigue hasta que una lista este vacia(no queden oponentes)
+        // La batalla continua hasta que una lista este vacia(no queden oponentes)
         while (humano.length > 0 && orco.length > 0) {
             //se crea un valor aleatorio que funcionara como indice
             indAleatorioOrco=(int)(Math.random()*orco.length);//tiene un maximo de posiciones que tiene el vector
@@ -175,7 +176,7 @@ public class Batalla {
             // Condicional para copiar a todos menos al perdedor
             if (lista[i] != perdedor) {
                 supervivientes[indiceCopia] = lista[i];
-                indiceCopia++;
+                indiceCopia++; //indica el indice donde se va a copiar uno a uno de los personajes de la lista
             }
         }
 
