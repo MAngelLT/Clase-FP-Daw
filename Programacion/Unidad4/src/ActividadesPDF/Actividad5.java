@@ -20,7 +20,7 @@ public class Actividad5 {
         for(int i=0;i<localidades.length;i++){//Recorrer localidades
             System.out.println("Las tempretaruaras en "+localidades[i]+ " esta semana son : ");
             for(int j=0;j<temperatura.length;j++){//Recorrer sus temperaturas
-                if(temperatura[j] )
+                
                 
 
             }
